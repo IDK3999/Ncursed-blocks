@@ -218,7 +218,7 @@ int main()
 	}
 	refresh();
 
-	napms(500);   /* pause for 500 milliseconds */
+	napms(1000);   /* pause for a second */
 	
 	return 0;
 }
