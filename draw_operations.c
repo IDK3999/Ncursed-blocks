@@ -1,13 +1,4 @@
-#pragma once
-
-#ifdef _WIN32
-	#include <curses.h>
-#else
-	#include <ncurses.h>
-#endif
-
-#include "checks.c"
-#include "init.c"
+#include "headers.h"
 
 void draw(int y, int x, chtype ch){ // draws 2 characters (ch) to the screen
 	mvaddch(y + line_offset, x * 2 + col_offset, ch);
@@ -40,9 +31,18 @@ void cast_shadow(int board[][col_limit], int x, int y, int tetrimino[][4], int c
 	}
 }
 
-void draw_stats(const int total_lines, const int score, const int level, const int highscore){
+void draw_stats(const int total_lines, const int score, int level, const int highscore){
+	level ++; // si=o you don't get level 0 displayed
+
 	mvprintw(3, 40, "Lines: %d", total_lines); // outputs the amount of total cleared lines
 	mvprintw(4, 40, "Score: %d", score); // outputs the score
 	mvprintw(5, 40, "Level: %d", level); // outputs the level
 	mvprintw(6, 40, "Highscore: %d", highscore); // outputs the higscore
+}
+
+void draws_random_shit(int board[][col_limit], int tetriminio[][4], const int x_piece, const int y_piece, const int current_piece){
+	make_board(board); // creates the board
+	cast_shadow(board, x_piece, y_piece, tetriminio, current_piece + 1); // casts the shadow
+	draw_piece(tetriminio, y_piece, x_piece, current_piece + 1); // draws the current piece
+	
 }

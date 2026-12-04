@@ -1,13 +1,4 @@
-#pragma once
-
-#ifdef _WIN32
-	#include <curses.h>
-#else
-	#include <ncurses.h>
-#endif
-
-#include <stdlib.h>
-#include "draw_operations.c"
+#include "headers.h"
 
 
 void make_board(int board[][col_limit]){ // sets up each individual cell with required value

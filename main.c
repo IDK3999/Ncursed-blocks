@@ -1,18 +1,4 @@
-
-#ifdef _WIN32
-	#include <curses.h>
-#else
-	#include <ncurses.h>
-#endif
-
-#include <signal.h>
-#include <stdbool.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <time.h>
-#include <locale.h>
-
-#include "board_operations.c"
+#include "headers.h"
 
 
 long now_ms(void){ // i don't even know atp
@@ -67,13 +53,6 @@ bool try_rotate(int board[][col_limit], int tetriminio[][4], int y_piece, int *x
 		}
 	}
 	return false;
-}
-
-void draws_random_shit(int board[][col_limit], int tetriminio[][4], const int x_piece, const int y_piece, const int current_piece){
-	make_board(board); // creates the board
-	cast_shadow(board, x_piece, y_piece, tetriminio, current_piece + 1); // casts the shadow
-	draw_piece(tetriminio, y_piece, x_piece, current_piece + 1); // draws the current piece
-	
 }
 
 int loop(int board[][col_limit]){ // main game loop; return 1 if player lost or 0 if the player quits

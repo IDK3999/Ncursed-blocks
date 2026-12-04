@@ -1,13 +1,4 @@
-#pragma once
-
-#ifdef _WIN32
-	#include <curses.h>
-#else
-	#include <ncurses.h>
-#endif
-
-#include "init.c"
-
+#include "headers.h"
 
 int it_fits(int board[][col_limit], int current_piece[][4], int y_piece, int x_piece){ // checks if a piece fits
 	for(int i = 0; i < 4; i++)
@@ -56,7 +47,7 @@ int landing_row(int board[][col_limit], int y, int x, int tetrimino[][4]){ // se
 	return y;
 }
 
-bool try_move(int board[][col_limit], int tetriminio[][4], int *y_piece, int *x_piece, int dy, int dx){
+int try_move(int board[][col_limit], int tetriminio[][4], int *y_piece, int *x_piece, int dy, int dx){
 	if(it_fits(board, tetriminio, *y_piece + dy, *x_piece + dx)){
 		*x_piece += dx;
 		*y_piece += dy;

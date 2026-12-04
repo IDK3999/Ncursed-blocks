@@ -7,7 +7,7 @@ rem Change PDCURSES to the folder where you unpacked PDCurses.
 
 set PDCURSES=C:\PDCurses
 
-gcc -std=gnu99 -Wall -Wextra -O2 -DPDC_WIDE -DPDC_FORCE_UTF8 -I"%PDCURSES%" main.c -o game.exe -static "%PDCURSES%\wincon\pdcurses.a" -lgdi32 -lcomdlg32 -lwinmm
+gcc -std=gnu99 -Wall -Wextra -O2 -DPDC_WIDE -DPDC_FORCE_UTF8 -I"%PDCURSES%" main.c init.c checks.c draw_operations.c board_operations.c -o game.exe -static "%PDCURSES%\wincon\pdcurses.a" -lgdi32 -lcomdlg32 -lwinmm
 
 rem keep the window open if compiling failed, so the errors can be read
 if errorlevel 1 pause

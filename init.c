@@ -1,16 +1,4 @@
-#pragma once
-
-#ifdef _WIN32
-	#include <curses.h>
-#else
-	#include <ncurses.h>
-#endif
-
-///#define limit 10 // 10 by 10 grid
-#define line_limit 21
-#define col_limit 12
-#define col_offset 4
-#define line_offset 2
+#include "headers.h"
 
 int pieces[7][4][4] = {0};
 int sizes[] = {3, 4, 4, 3, 3, 3, 3};
