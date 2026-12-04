@@ -34,7 +34,9 @@ void cast_shadow(int board[][col_limit], int x, int y, int tetrimino[][4], int c
 
 void draw_stats(const int total_lines, const int score, const int level, const int highscore);
 
-void draws_random_shit(int board[][col_limit], int tetriminio[][4], const int x_piece, const int y_piece, const int current_piece);
+void draws_random_shit(int board[][col_limit], int tetriminio[][4], const int x_piece, const int y_piece, const int current_piece, const int next_piece);
+
+void draw_preview_of_next_piece(const int next_piece);
 
 // board_operations.c
 
@@ -54,7 +56,9 @@ void empty_tetrimino(int source[][4]); // sets all cells in a tetriminio to 0
 
 void rotation(int tetrimino[][4], int tmp[][4], int n); // Code taken from https://pbinfo.ro
 
-int spawn_piece(int copy_current_piece[][4], int what_pieces[], int *x_piece, int *y_piece);
+int pick_from_bag(int what_pieces[]);
+
+void place_at_top(int copy_current_piece[][4], const int current_piece, int *x_piece, int *y_piece);
 
 // checks.c
 

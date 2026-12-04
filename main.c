@@ -1,13 +1,13 @@
 #include "headers.h"
 
 
-long now_ms(void){ // i don't even know atp
+static long now_ms(void){ // i don't even know atp
 	struct timespec t;
 	clock_gettime(CLOCK_MONOTONIC, &t);
 	return t.tv_sec * 1000 + t.tv_nsec / 1000000;
 }
 
-int highscore_get(){
+static int highscore_get(void){
 	FILE *f = fopen(".highscore.txt", "r");   /* "r" = read */
 
 	if(f == NULL)
@@ -19,7 +19,7 @@ int highscore_get(){
 	return highscore;
 }
 
-int highscore_write(int score, int highscore){
+static int highscore_write(int score, int highscore){
 	if(score > highscore){
 		FILE *f = fopen(".highscore.txt", "w");   /* "w" = write; creates the file, or empties it */
 		if(f == NULL)
@@ -31,7 +31,7 @@ int highscore_write(int score, int highscore){
 	return highscore;
 }
 
-void edit_speeds(int *delay, int *lock_delay){
+static void edit_speeds(int *delay, int *lock_delay){
 	if(*(delay) >= 25)
 		*(delay) -= *(delay) / 5;
 	else
@@ -40,7 +40,7 @@ void edit_speeds(int *delay, int *lock_delay){
 	
 }
 
-bool try_rotate(int board[][col_limit], int tetriminio[][4], int y_piece, int *x_piece, const int current_piece){
+static bool try_rotate(int board[][col_limit], int tetriminio[][4], int y_piece, int *x_piece, const int current_piece){
 	int tmp[4][4];
 	const int rotate_offsets[] = {0, 1, -1, 2, -2}; // array with possible offsets when rotating a piece
 	rotation(tetriminio, tmp, sizes[current_piece]);
@@ -55,7 +55,7 @@ bool try_rotate(int board[][col_limit], int tetriminio[][4], int y_piece, int *x
 	return false;
 }
 
-int loop(int board[][col_limit]){ // main game loop; return 1 if player lost or 0 if the player quits
+static int loop(int board[][col_limit]){ // main game loop; return 1 if player lost or 0 if the player quits
 	int ch = 0; // the pressed key
 	int score = 0, total_lines = 0;
 	int highscore = highscore_get();
@@ -70,14 +70,17 @@ int loop(int board[][col_limit]){ // main game loop; return 1 if player lost or 
 	int x_piece, y_piece; // position of the current piece
 	int what_pieces[7] = {0};
 	int copy_current_piece[4][4]; // another copy
-	int current_piece = spawn_piece(copy_current_piece, what_pieces, &x_piece, &y_piece); // the number of the current piece (see init.c for more info)
+	int current_piece = pick_from_bag(what_pieces);
+	copy_tetrimino(pieces[current_piece], copy_current_piece);
+	place_at_top(copy_current_piece, current_piece, &x_piece, &y_piece);
+	int next_piece = pick_from_bag(what_pieces);
 
 	const int possible_scores[] = {0, 100, 300, 500, 800}; // array with possible scores
 	long last = now_ms();
 
 	while(ch != 'q'){
 		erase();
-		draws_random_shit(board, copy_current_piece, x_piece, y_piece, current_piece);
+		draws_random_shit(board, copy_current_piece, x_piece, y_piece, current_piece, next_piece);
 		draw_stats(total_lines, score, level, highscore);
 		refresh();
 		ch = getch();
@@ -146,7 +149,12 @@ int loop(int board[][col_limit]){ // main game loop; return 1 if player lost or 
 
 				last = now_ms();
 
-				current_piece = spawn_piece(copy_current_piece, what_pieces, &x_piece, &y_piece);
+				current_piece = next_piece;
+				next_piece = pick_from_bag(what_pieces);
+
+				copy_tetrimino(pieces[current_piece], copy_current_piece);
+
+				place_at_top(copy_current_piece, current_piece, &x_piece, &y_piece);
 				
 				if(!it_fits(board, copy_current_piece, y_piece, x_piece)) // checks if the new piece fits on the board
 					return true;
@@ -156,14 +164,14 @@ int loop(int board[][col_limit]){ // main game loop; return 1 if player lost or 
 	return 0; //It shouldn't reach this...
 }
 
-void on_end(void){
+static void on_end(void){
 	endwin();
 	#ifndef _WIN32 // y'all don't get music
 		system("pkill -f Korobeiniki-wansti-tobefree.mp3"); // stops the music
 	#endif
 }
 
-void on_signal(int sig){ // note: this thing probably makes the program VERY unsafe
+static void on_signal(int sig){ // note: this thing probably makes the program VERY unsafe
 	(void) sig;
 	exit(1);
 }

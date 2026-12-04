@@ -40,9 +40,25 @@ void draw_stats(const int total_lines, const int score, int level, const int hig
 	mvprintw(6, 40, "Highscore: %d", highscore); // outputs the higscore
 }
 
-void draws_random_shit(int board[][col_limit], int tetriminio[][4], const int x_piece, const int y_piece, const int current_piece){
+
+void draws_random_shit(int board[][col_limit], int tetriminio[][4], const int x_piece, const int y_piece, const int current_piece, const int next_piece){
 	make_board(board); // creates the board
 	cast_shadow(board, x_piece, y_piece, tetriminio, current_piece + 1); // casts the shadow
 	draw_piece(tetriminio, y_piece, x_piece, current_piece + 1); // draws the current piece
+	draw_preview_of_next_piece(next_piece);
 	
+}
+
+static void draw_external(int y, int x, chtype ch){
+	mvaddch(y, x, ch);
+	mvaddch(y, x + 1, ch);
+}
+
+void draw_preview_of_next_piece(const int next_piece){
+	mvprintw(7, 40, "Next:");
+	for(int i = 0; i < 4; i++){
+		for(int j = 0; j < 4; j++)
+			if(pieces[next_piece][i][j] == 1)
+				draw_external(9 + i, 40 + j * 2, ' ' | A_REVERSE | COLOR_PAIR(next_piece + 1));
+	}
 }
