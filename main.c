@@ -153,7 +153,7 @@ static int loop(int board[][col_limit]){ // main game loop; return 1 if player l
      if(!levelWasModifierInDebugging)
 				 level = total_lines / 10;
      else{
-      if(level > total_linrs /10)
+      if(level > total_lines /10)
          level ++;
      }
 
