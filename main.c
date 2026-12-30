@@ -65,6 +65,7 @@ static int loop(int board[][col_limit]){ // main game loop; return 1 if player l
 	long lock_start = 0;
 	bool piece_moved = false;
 	int level = 0; // level. Each 10 lines it goes up by 1. It's used to speed up the game and as a score multiplier
+ int levelWasModifierInDebugging = false;
 	srand(time(NULL));
 
 	int x_piece, y_piece; // position of the current piece
@@ -114,9 +115,11 @@ static int loop(int board[][col_limit]){ // main game loop; return 1 if player l
      break;
     case '1':
      level = 0;
+     levelWasModifierInDebugging = false; // resets the counter so the game levels up normally 
      break;
     case '2':
      level += 5;
+     levelWasModifierInDebugging = true;
      break;
 		}
 
@@ -147,7 +150,12 @@ static int loop(int board[][col_limit]){ // main game loop; return 1 if player l
 
 				if(total_lines / 10 > level)
 					edit_speeds(&delay, &lock_delay);
-				level = total_lines / 10;
+     if(!levelWasModifierInDebugging)
+				 level = total_lines / 10;
+     else{
+      if(level > total_linrs /10)
+         level ++;
+     }
 
 				highscore = highscore_write(score, highscore);
 
