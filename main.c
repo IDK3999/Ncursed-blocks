@@ -111,6 +111,13 @@ static int loop(int board[][col_limit]){ // main game loop; return 1 if player l
 			case 'q':
 				highscore = highscore_write(score, highscore);
 				return false; // no break needed since it will never reach it
+     break;
+    case '1':
+     level = 0;
+     break;
+    case '2':
+     level += 5;
+     break;
 		}
 
 		if(piece_moved && !it_fits(board, copy_current_piece, y_piece + 1, x_piece)){
